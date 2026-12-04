@@ -73,8 +73,9 @@ else:
         
     with col_chart2:
         st.subheader("Daily Study Trend")
-        df['Date_Only'] = pd.to_datetime(df['Date']).dt.strftime('%d/%m/%Y')
-        daily_time = df.groupby('Date_Only')['Duration (Minutes)'].sum().reset_index()
+        df['Date_Only'] = pd.to_datetime(df['Date']).dt.normalize()
+        daily_time = df.groupby('Date_Only')['Duration (Minutes)'].sum().reset_index().sort_values('Date_Only')
+        daily_time['Date_Only'] = daily_time['Date_Only'].dt.strftime('%d/%m/%Y')
         fig_line = px.line(daily_time, x='Date_Only', y='Duration (Minutes)', markers=True)
         fig_line.update_traces(line_color='#00ff00', marker=dict(size=8))
         fig_line.update_layout(xaxis_type='category', xaxis_title='Date')

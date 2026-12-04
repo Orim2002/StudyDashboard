@@ -218,3 +218,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+tea_profile/
+.teaspoon_token
+devcontainer/
